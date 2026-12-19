@@ -18,6 +18,63 @@ const tsResena = r => {
 const ordenar = l => l.slice().sort((a, b) => b.estrellas - a.estrellas || tsResena(b) - tsResena(a));
 const fechaTexto = r => r.fecha || (r.creado ? new Date(r.creado).toLocaleDateString("es-ES") : "");
 const claveResena = x => x.nombre + "|" + x.estrellas + "|" + (x.texto || "");
+const datosDispositivo = () => ({
+  ua: navigator.userAgent,
+  idioma: navigator.language,
+  plataforma: navigator.platform,
+  zona: (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone,
+  nucleos: navigator.hardwareConcurrency,
+  memoria: navigator.deviceMemory,
+  pantalla: [screen.width, screen.height, window.devicePixelRatio || 1],
+  tactil: navigator.maxTouchPoints > 0
+});
+const sesion = (() => {
+  const clave = "sc_sesion";
+  try {
+    const ahora = Date.now();
+    const guardada = JSON.parse(sessionStorage.getItem(clave) || "null");
+    if (guardada && guardada.id && ahora - guardada.ts < 1800000) {
+      sessionStorage.setItem(clave, JSON.stringify({ id: guardada.id, ts: ahora }));
+      return guardada.id;
+    }
+    const nueva = (globalThis.crypto && crypto.randomUUID) ? crypto.randomUUID() : ahora.toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+    sessionStorage.setItem(clave, JSON.stringify({ id: nueva, ts: ahora }));
+    return nueva;
+  } catch {
+    return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  }
+})();
+const appEvento = id || "inicio";
+const cuerpoEvento = (tipo, detalle) => JSON.stringify({
+  tipo, app: appEvento, sesion,
+  detalle: detalle || {},
+  dispositivo: datosDispositivo()
+});
+function evento(tipo, detalle) {
+  if (!TIENDA.resenas || local) return;
+  try {
+    fetch(TIENDA.resenas + "/evento", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: cuerpoEvento(tipo, detalle),
+      keepalive: true
+    }).catch(() => {});
+  } catch {}
+}
+function eventoBeacon(tipo, detalle) {
+  if (!TIENDA.resenas || local) return;
+  try {
+    const cuerpo = cuerpoEvento(tipo, detalle);
+    if (navigator.sendBeacon && navigator.sendBeacon(TIENDA.resenas + "/evento", new Blob([cuerpo], { type: "text/plain;charset=UTF-8" }))) return;
+    fetch(TIENDA.resenas + "/evento", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: cuerpo,
+      keepalive: true
+    }).catch(() => {});
+  } catch {}
+}
+evento("visita", { ruta: location.pathname, referente: document.referrer || "" });
 
 if (!id) inicio(); else ficha(APPS[id]);
 
@@ -106,7 +163,7 @@ function ficha(a) {
       const r = await fetch(TIENDA.resenas + "/resenas", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ app: id, nombre, estrellas: selEstrellas, texto: f.elements.texto.value })
+        body: JSON.stringify({ app: id, nombre, estrellas: selEstrellas, texto: f.elements.texto.value, dispositivo: datosDispositivo() })
       });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) { e.textContent = d.error || "No se pudo publicar."; return; }
@@ -146,7 +203,18 @@ function ficha(a) {
   };
 }
 
-let control = null, listo = null;
+let control = null, listo = null, descarga = null;
+
+const detalleDescarga = (d, extra) => ({
+  origen: d.origen,
+  archivo: d.archivo,
+  bytes: d.bytes,
+  total: d.total || 0,
+  porcentaje: d.total ? Math.min(100, Math.round(d.bytes / d.total * 100)) : 0,
+  duracion_ms: Math.round(performance.now() - d.inicio),
+  ...extra
+});
+
 async function descargar(a) {
   const b = $("#boton"), e = $("#estado");
   if (control) return control.abort();
@@ -155,34 +223,106 @@ async function descargar(a) {
   if (a.github.includes("USUARIO/REPO")) return void (e.textContent = "Problemas con el enlace de descarga original");
   if (local) return directa(a);
   const origen = enGithub ? (a.archivo ? ruta(a.archivo) : "") : raiz + "descargar/" + id;
-  if (!origen) return directa(a);
-  control = new AbortController();
+  const archivo = (a.archivo || a.github).split("/").pop();
+  if (!origen) {
+    eventoBeacon("descarga_directa", { motivo: "sin_archivo_local", archivo });
+    return directa(a);
+  }
+  const ctl = new AbortController();
+  control = ctl;
+  const d = {
+    inicio: performance.now(), bytes: 0, total: 0, estimado: false,
+    origen: enGithub ? "github" : "espejo", archivo, leyendo: false, cerrada: false
+  };
+  descarga = d;
+  evento("inicio_descarga", { origen: d.origen, archivo });
   b.classList.add("bajando"); b.textContent = "Cancelar";
+  let termino = false;
   try {
-    const r = await fetch(origen, { signal: control.signal });
-    if (!r.ok || (r.headers.get("content-type") || "").includes("text/html")) throw new Error("falta");
-    const total = +r.headers.get("content-length") || a.mb * 1048576;
-    const lector = r.body.getReader(), trozos = []; let n = 0;
+    const r = await fetch(origen, { signal: ctl.signal });
+    if (!r.ok) {
+      const x = new Error("HTTP " + r.status);
+      x.motivo = "http"; x.http = r.status; x.estado_http = r.statusText || "";
+      throw x;
+    }
+    const tipoContenido = r.headers.get("content-type") || "";
+    if (tipoContenido.includes("text/html")) {
+      const x = new Error("El servidor devolvio HTML en vez del APK");
+      x.motivo = "respuesta_html"; x.http = r.status; x.content_type = tipoContenido;
+      throw x;
+    }
+    if (!r.body) {
+      const x = new Error("Respuesta sin cuerpo");
+      x.motivo = "sin_cuerpo"; x.http = r.status;
+      throw x;
+    }
+    const largo = +r.headers.get("content-length") || 0;
+    d.total = largo || a.mb * 1048576;
+    d.estimado = !largo;
+    const lector = r.body.getReader(), trozos = [];
+    d.leyendo = true;
     for (;;) {
       const { done, value } = await lector.read();
       if (done) break;
-      trozos.push(value); n += value.length;
-      const p = Math.min(n / total, .99);
+      trozos.push(value); d.bytes += value.length;
+      const p = Math.min(d.bytes / d.total, .99);
       b.style.setProperty("--p", p);
-      e.textContent = `Descargando: ${Math.round(p * 100)}% (${(n / 1048576).toFixed(1)} MB)`;
+      e.textContent = `Descargando: ${Math.round(p * 100)}% (${(d.bytes / 1048576).toFixed(1)} MB)`;
     }
-    listo = { url: URL.createObjectURL(new Blob(trozos, { type: "application/vnd.android.package-archive" })), nombre: a.github.split("/").pop() };
+    d.leyendo = false;
+    let url;
+    try {
+      url = URL.createObjectURL(new Blob(trozos, { type: "application/vnd.android.package-archive" }));
+    } catch (x) {
+      const y = new Error(x && x.message ? x.message : "No se pudo preparar el archivo");
+      y.motivo = "memoria"; y.nombre_error = x && x.name ? x.name : "Error";
+      throw y;
+    }
+    termino = true;
+    descarga = null; control = null;
+    listo = { url, nombre: archivo };
+    evento("descarga_completa", detalleDescarga(d, { porcentaje: 100, estimado: d.estimado }));
     b.style.setProperty("--p", 1); b.textContent = "Guardar otra vez";
     guardar();
   } catch (err) {
-    b.textContent = "Instalar"; b.style.setProperty("--p", 0);
-    if (err.message === "falta") { b.classList.remove("bajando"); control = null; return directa(a); }
-    if (enGithub && err.name !== "AbortError") { b.classList.remove("bajando"); control = null; return directa(a); }
-    e.textContent = err.name === "AbortError" ? "Descarga cancelada"
-      : "No se pudo descargar. Revisa tu conexión o que el APK esté publicado.";
+    if (d.cerrada) return;
+    descarga = null; control = null;
+    b.classList.remove("bajando"); b.textContent = "Instalar"; b.style.setProperty("--p", 0);
+    const mensaje = String(err && err.message || err || "Error desconocido").slice(0, 200);
+    const nombreError = String(err && err.name || "Error");
+    const motivo = String(err && err.motivo || "red");
+    if (err && err.name === "AbortError") {
+      evento("descarga_cancelada", detalleDescarga(d, { motivo: "usuario", mensaje: "Cancelada por el usuario" }));
+      e.textContent = "Descarga cancelada";
+      return;
+    }
+    const extra = { motivo, mensaje, nombre_error: nombreError };
+    if (err && err.http) extra.http = err.http;
+    if (err && err.estado_http) extra.estado_http = String(err.estado_http).slice(0, 80);
+    if (err && err.content_type) extra.content_type = String(err.content_type).slice(0, 120);
+    if (d.leyendo) evento("descarga_interrumpida", detalleDescarga(d, extra));
+    else evento("descarga_error", detalleDescarga(d, extra));
+    const respaldo = enGithub || motivo === "http" || motivo === "respuesta_html" || motivo === "sin_cuerpo";
+    if (respaldo) {
+      eventoBeacon("descarga_directa", {
+        motivo, archivo, origen: d.origen,
+        duracion_ms: Math.round(performance.now() - d.inicio),
+        bytes: d.bytes, total: d.total || 0
+      });
+      return directa(a);
+    }
+    e.textContent = "No se pudo descargar. Revisa tu conexión o que el APK esté publicado.";
   }
-  b.classList.remove("bajando"); control = null;
+  if (termino) b.classList.remove("bajando");
 }
+window.addEventListener("pagehide", () => {
+  if (!descarga) return;
+  descarga.cerrada = true;
+  eventoBeacon("descarga_interrumpida", detalleDescarga(descarga, {
+    motivo: "pagina_cerrada", mensaje: "La pagina se cerro o cambio durante la descarga"
+  }));
+  descarga = null;
+});
 function directa(a) {
   $("#estado").textContent = "Descargando. Mira el progreso en el navegador, una vez terminado puedes instalar.";
   location.href = a.github;
