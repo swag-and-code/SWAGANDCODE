@@ -71,6 +71,7 @@ async function descargar(a) {
   const b = $("#boton"), e = $("#estado");
   if (control) return control.abort();
   if (listo) return guardar();
+  if (a.github === "#") return void (e.textContent = "Proyecto aun en desarrollo, mantente atento.");
   if (a.github.includes("USUARIO/REPO")) return void (e.textContent = "Problemas con el enlace de descarga original");
   if (local) return directa(a);
   const origen = enGithub ? (a.archivo ? ruta(a.archivo) : "") : raiz + "descargar/" + id;
