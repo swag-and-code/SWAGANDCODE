@@ -10,6 +10,14 @@ const icono = (a, k) => `<div class="icono" style="--c:${a.color};view-transitio
   a.icono ? `<img src="${ruta(a.icono)}" alt="">` : esc(a.nombre[0])}</div>`;
 const media = r => r.length ? (r.reduce((s, x) => s + x.estrellas, 0) / r.length).toFixed(1) : "–";
 const estrellas = n => "★".repeat(n) + "☆".repeat(5 - n);
+const tsResena = r => {
+  if (r.creado) { const t = Date.parse(r.creado); if (!isNaN(t)) return t; }
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(r.fecha || "");
+  return m ? Date.UTC(+m[3], +m[2] - 1, +m[1]) : 0;
+};
+const ordenar = l => l.slice().sort((a, b) => b.estrellas - a.estrellas || tsResena(b) - tsResena(a));
+const fechaTexto = r => r.fecha || (r.creado ? new Date(r.creado).toLocaleDateString("es-ES") : "");
+const claveResena = x => x.nombre + "|" + x.estrellas + "|" + (x.texto || "");
 
 if (!id) inicio(); else ficha(APPS[id]);
 
@@ -33,7 +41,8 @@ function inicio() {
 function ficha(a) {
   document.title = a.nombre;
   document.body.style.setProperty("--c", a.color);
-  const R = a.reviews;
+  let todas = ordenar(a.reviews.map(x => ({ ...x })));
+  let verTodas = false, selEstrellas = 0;
   const shots = a.capturas.length
     ? a.capturas.map(s => `<img src="${ruta(s)}" alt="Captura de ${esc(a.nombre)}">`)
     : [1, 2, 3].map(n => `<div class="hueco">Captura ${n}</div>`);
@@ -41,7 +50,7 @@ function ficha(a) {
   <nav><a href="${pagina("") || "./"}" aria-label="Volver">←</a><button id="compartir">Compartir</button></nav>
   <header class="cabeza">${icono(a, id)}<div><h1>${esc(a.nombre)}</h1>
     <b>${esc(TIENDA.dev)}</b><small>${esc(a.categoria)}</small></div></header>
-  <div class="datos"><div><b>${media(R)} ★</b><small>${R.length} opiniones</small></div>
+  <div class="datos"><div><b id="nota">${media(todas)} ★</b><small id="nopiniones">${todas.length} ${todas.length === 1 ? "opinión" : "opiniones"}</small></div>
     <div><b>${a.mb} MB</b><small>Tamaño</small></div><div><b>${esc(a.version)}</b><small>Versión</small></div></div>
   <button id="boton" class="instalar">Instalar</button>
   <p id="estado" role="status"></p>
@@ -50,10 +59,83 @@ function ficha(a) {
   <h2>Novedades</h2><p class="texto">${esc(a.novedades)}</p>
   <h2>Información</h2><p>Actualizado: ${esc(a.actualizado)}<br>Requiere Android ${esc(a.android)}</p>
   <h2>Opiniones</h2>
-  <div class="resumen"><strong>${media(R)}</strong><div>${[5,4,3,2,1].map(n => `
-    <div class="fila">${n}<i><s style="--w:${R.length ? R.filter(x => x.estrellas === n).length / R.length : 0}"></s></i></div>`).join("")}</div></div>
-  ${R.map(x => `<article><b>${esc(x.nombre)}</b><div class="stars">${estrellas(x.estrellas)} <small>${esc(x.fecha)}</small></div>
-    <p>${esc(x.texto)}</p></article>`).join("") || "<p>Todavía no hay opiniones.</p>"}`;
+  <div id="opiniones"></div>
+  <form id="formresena" class="resena">
+    <h3>Deja tu opinión</h3>
+    <div class="estrellas" role="group" aria-label="Estrellas">
+      ${[1,2,3,4,5].map(n => `<button type="button" data-n="${n}" class="estrella" aria-label="${n} estrella${n > 1 ? "s" : ""}">★</button>`).join("")}
+    </div>
+    <input name="nombre" maxlength="40" placeholder="Tu nombre (obligatorio)" required autocomplete="nickname" aria-label="Tu nombre">
+    <textarea name="texto" maxlength="600" rows="3" placeholder="Cuenta tu experiencia (opcional)" aria-label="Tu opinión"></textarea>
+    <button type="submit" class="enviar">Publicar opinión</button>
+  </form>
+  <p id="estresena" role="status"></p>`;
+
+  const pintar = () => {
+    const vis = verTodas ? todas : todas.slice(0, 2);
+    $("#nota").textContent = media(todas) + " ★";
+    $("#nopiniones").textContent = todas.length + (todas.length === 1 ? " opinión" : " opiniones");
+    $("#opiniones").innerHTML = `
+  <div class="resumen"><strong>${media(todas)}</strong><div>${[5,4,3,2,1].map(n => `
+    <div class="fila">${n}<i><s style="--w:${todas.length ? todas.filter(x => x.estrellas === n).length / todas.length : 0}"></s></i></div>`).join("")}</div></div>
+  ${vis.map(x => `<article><b>${esc(x.nombre)}</b><div class="stars">${estrellas(x.estrellas)} <small>${esc(fechaTexto(x))}</small></div>
+    ${x.texto ? `<p class="texto">${esc(x.texto)}</p>` : ""}</article>`).join("") || "<p>Todavía no hay opiniones.</p>"}
+  ${todas.length > 2 ? `<button type="button" id="vertodas" class="vertodas">${verTodas ? "Mostrar solo las destacadas" : `Mostrar todas (${todas.length})`}</button>` : ""}`;
+    requestAnimationFrame(() => { const r = $("#opiniones .resumen"); if (r) r.classList.add("visto"); });
+    const b = $("#vertodas");
+    if (b) b.onclick = () => { verTodas = !verTodas; pintar(); };
+  };
+  pintar();
+
+  const estrellasBtns = document.querySelectorAll(".estrella");
+  estrellasBtns.forEach(b => b.onclick = () => {
+    selEstrellas = +b.dataset.n;
+    estrellasBtns.forEach(x => x.classList.toggle("on", +x.dataset.n <= selEstrellas));
+  });
+
+  $("#formresena").onsubmit = async ev => {
+    ev.preventDefault();
+    const e = $("#estresena"), f = ev.target;
+    const nombre = f.elements.nombre.value.trim();
+    if (!nombre) return void (e.textContent = "Escribe tu nombre para publicar.");
+    if (!selEstrellas) return void (e.textContent = "Elige de 1 a 5 estrellas.");
+    if (!TIENDA.resenas) return void (e.textContent = "Las opiniones no están disponibles ahora.");
+    const btn = f.querySelector(".enviar");
+    btn.disabled = true; e.textContent = "Publicando...";
+    try {
+      const r = await fetch(TIENDA.resenas + "/resenas", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ app: id, nombre, estrellas: selEstrellas, texto: f.elements.texto.value })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) { e.textContent = d.error || "No se pudo publicar."; return; }
+      todas = ordenar([...todas, d.resena]);
+      selEstrellas = 0; f.reset();
+      estrellasBtns.forEach(x => x.classList.remove("on"));
+      pintar();
+      e.textContent = "Gracias, tu opinión se publicó.";
+    } catch {
+      e.textContent = "No se pudo enviar. Revisa tu conexión.";
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  if (TIENDA.resenas && !local) (async () => {
+    try {
+      const r = await fetch(TIENDA.resenas + "/resenas?app=" + encodeURIComponent(id), { cache: "no-store" });
+      if (!r.ok) return;
+      const d = await r.json();
+      const claves = new Set(todas.map(claveResena));
+      let cambio = false;
+      for (const x of d.resenas || []) {
+        const k = claveResena(x);
+        if (!claves.has(k)) { claves.add(k); todas.push(x); cambio = true; }
+      }
+      if (cambio) { todas = ordenar(todas); pintar(); }
+    } catch {}
+  })();
 
   $("#boton").onclick = () => descargar(a);
   $("#compartir").onclick = async () => {
@@ -62,8 +144,6 @@ function ficha(a) {
       else { await navigator.clipboard.writeText(location.href); $("#estado").textContent = "Enlace copiado"; }
     } catch {}
   };
-  const ver = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("visto")));
-  ver.observe($(".resumen"));
 }
 
 let control = null, listo = null;

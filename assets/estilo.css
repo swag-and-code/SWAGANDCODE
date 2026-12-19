@@ -83,3 +83,16 @@ html:has(body[data-app=""])::view-transition-new(root){animation-name:izq}
 @keyframes sale-izq{to{opacity:0;translate:-80px 0}}
 @keyframes sale-der{to{opacity:0;translate:80px 0}}
 @media(prefers-reduced-motion:reduce){.espera{opacity:1}}
+
+.vertodas{display:block;width:100%;padding:11px;border-radius:99px;background:var(--sup);color:var(--tx);margin:4px 0 20px}
+.resena{display:grid;gap:10px;padding:16px;border-radius:20px;background:var(--sup);margin-top:10px}
+.resena h3{font-size:1rem;font-weight:600}
+.resena input,.resena textarea{font:400 1rem Figtree,system-ui,sans-serif;color:var(--tx);background:var(--bg);border:1px solid transparent;border-radius:12px;padding:11px 12px;width:100%}
+.resena textarea{resize:vertical;min-height:80px}
+.resena input:focus,.resena textarea:focus{outline:2px solid var(--azul);outline-offset:0}
+.estrellas{display:flex;gap:2px}
+.estrella{font-size:1.6rem;line-height:1;color:var(--sub);padding:4px 6px;min-width:44px;min-height:44px}
+.estrella.on{color:var(--azul)}
+.enviar{background:var(--azul);color:var(--sobre);border-radius:99px;padding:12px 16px}
+.enviar[disabled]{opacity:.6}
+#estresena{min-height:1.3em;font-size:.9rem;margin-top:4px}

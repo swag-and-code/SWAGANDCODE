@@ -1,5 +1,6 @@
 const TIENDA = { nombre: "Swag & Code", dev: "JGTO - SC",
-  info: "Lo ultimo de SWAG&CODE." };
+  info: "Lo ultimo de SWAG&CODE.",
+  resenas: "https://tienda-resenas.web-y-reproductor.workers.dev" };
 
 const APPS = {
   prodeca: {
