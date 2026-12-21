@@ -101,7 +101,7 @@ function ficha(a) {
   let todas = ordenar(a.reviews.map(x => ({ ...x })));
   let verTodas = false, selEstrellas = 0;
   const shots = a.capturas.length
-    ? a.capturas.map(s => `<img src="${ruta(s)}" alt="Captura de ${esc(a.nombre)}">`)
+    ? a.capturas.map(s => `<img src="${ruta(s)}" alt="Captura de ${esc(a.nombre)}" loading="lazy" decoding="async">`)
     : [1, 2, 3].map(n => `<div class="hueco">Captura ${n}</div>`);
   $("#app").innerHTML = `
   <nav><a href="${pagina("") || "./"}" aria-label="Volver">←</a><button id="compartir">Compartir</button></nav>
