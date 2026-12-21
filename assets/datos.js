@@ -17,14 +17,15 @@ const APPS = {
     reviews: [{ nombre: "chespetoni", estrellas: 5, texto: "chespeeee", fecha: "15/12/2026" }]
   },
   onespot: {
-    nombre: "OneSpot", color: "#5b4bdb", categoria: "Musica", icono: "",
+    nombre: "OneSpot", color: "#5b4bdb", categoria: "Musica", icono: "assets/onespot.png",
     version: "1.0", actualizado: "Diciembre 2026", android: "8.0 o superior",
     mb: 18.5,
     github: "https://swag-and-code.github.io/SWAGANDCODE/apk/OneSpot-v1.0.apk",
     archivo: "apk/OneSpot-v1.0.apk",
     corta: "Reproductor de musica local similar a spotify pero gratuito y sin internet",
-    descripcion: "OneSpot es un reproductor de musica local con funcionalidades unicas tales como: \n - DJ Automatico: Te reproduce canciones similares y las mezcla por ti con transiciones profesionales. \n - Estetica Unica: Usa multiples controles de calidad para organizar tu biblioteca dentro de la app de tal manera que se vea limpia y estetica. \n - Adios a las canciones sin portadas y a 'Artista Desconocido': Te da la opcion de arreglar tu biblioteca musical si lo deseas corrigiendo por cancion su (Portada, Titulo, Artista, Letra) dejandote una biblioteca musical que parece de aplicaciones profesional como Apple Music o Spotify. \n - Recap Semanal y Recap Mensual: Todos los domingos y finales de mes te da un recopilatorio de como fue tu semana/mes animado y con un moderno estilo visual. \n Y ya caballero son muchas cosas, Emisoras Personalizadas, Opcion de compartir tarjetas con la letra de canciones, compartir albumes, ver colaboraciones de artistas y cantidad de cosas mas porque soy lo mejor que le ha pasado a este pais de nada,  ", novedades: "Multiples arneses de seguridad para que la app nunca ocupe demasiado espacio ni consuma bateria de manera innecesaria, tambien autolimpieza para que limpie su propia DB si pasa de 60mb. La app funciona de manera 100% funcional sin internet, solo necesitas internet si activas las opciones de actualizar portadas, titulos o letras y es opcional.",
-    capturas: [], reviews: []
+    descripcion: "OneSpot es un reproductor de musica local con funcionalidades unicas tales como: \n· DJ Automatico: Te reproduce canciones similares y las mezcla por ti con transiciones profesionales. \n· Estetica Unica: Usa multiples controles de calidad para organizar tu biblioteca dentro de la app de tal manera que se vea limpia y estetica. \n· Adios a las canciones sin portadas y a 'Artista Desconocido': Te da la opcion de arreglar tu biblioteca musical si lo deseas corrigiendo por cancion su (Portada, Titulo, Artista, Letra) dejandote una biblioteca musical que parece de aplicaciones profesional como Apple Music o Spotify. \n· Recap Semanal y Recap Mensual: Todos los domingos y finales de mes te da un recopilatorio de como fue tu semana/mes animado y con un moderno estilo visual. \n Y ya caballero son muchas cosas, Emisoras Personalizadas, Opcion de compartir tarjetas con la letra de canciones, compartir albumes, ver colaboraciones de artistas y cantidad de cosas mas porque soy lo mejor que le ha pasado a este pais de nada,  ",
+    novedades: "· Multiples arneses de seguridad para que la app nunca ocupe demasiado espacio ni consuma bateria de manera innecesaria\n· tambien autolimpieza para que limpie su propia DB si pasa de 60mb. \n· La app funciona de manera 100% funcional sin internet, solo necesitas internet si activas las opciones de actualizar portadas, titulos o letras y es opcional.",
+    capturas: ["assets/onespot_promo_1.png","assets/onespot_promo_2.png","assets/onespot_promo_3.png","assets/onespot_promo_4.png","assets/onespot_promo_5.png","assets/onespot_promo_6.png","assets/onespot_promo_7.png"], reviews: []
   }
 };
 
