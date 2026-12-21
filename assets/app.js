@@ -118,12 +118,12 @@ function ficha(a) {
   <h2>Opiniones</h2>
   <div id="opiniones"></div>
   <form id="formresena" class="resena">
-    <h3>Deja tu opinión</h3>
+    <h3>Deja una reseña</h3>
     <div class="estrellas" role="group" aria-label="Estrellas">
       ${[1,2,3,4,5].map(n => `<button type="button" data-n="${n}" class="estrella" aria-label="${n} estrella${n > 1 ? "s" : ""}">★</button>`).join("")}
     </div>
     <input name="nombre" maxlength="40" placeholder="Tu nombre (obligatorio)" required autocomplete="nickname" aria-label="Tu nombre">
-    <textarea name="texto" maxlength="600" rows="3" placeholder="Cuenta tu experiencia (opcional)" aria-label="Tu opinión"></textarea>
+    <textarea name="texto" maxlength="600" rows="3" placeholder="Comenta algo (opcional)" aria-label="Tu opinión"></textarea>
     <button type="submit" class="enviar">Publicar opinión</button>
   </form>
   <p id="estresena" role="status"></p>`;
