@@ -14,7 +14,7 @@ const APPS = {
     descripcion: "ProDeca es una app para la consulta rapida de las tasas formales e informmales de divisas.\n Contiene tanto predicciones usando potentes algoritmos matematicos e IA\nComo un asistente el cual te ayuda a decidir el momento idoneo para que vendas tus dolares o compres.",
     novedades: "Optimizaciones corregidas.",
     capturas: ["assets/opt/prodeca_1.webp","assets/opt/prodeca_2.webp","assets/opt/prodeca_3.webp"],
-    reviews: [{ nombre: "chespetoni", estrellas: 5, texto: "chespeeee", fecha: "15/12/2026" }]
+    reviews: []
   },
   onespot: {
     nombre: "OneSpot", color: "#5b4bdb", categoria: "Musica", icono: "assets/opt/onespot.webp",
