@@ -405,6 +405,7 @@ function avisoNuevaVersion(a) {
     </div>
     <div class="novedad-cuerpo">
       <ul class="novedad-lista">
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Corregidos bugs que mostraban la portada incorrecta de algunas canciones en algunos dispositivos.</div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>Ahora el reproductor lee incluso nombres con caracteres raros que otros reproductores muestran con <b>"???"</b> u otros símbolos.</div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se limpian los emojis en títulos de canciones.</div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se limpian las etiquetas de descargas de YouTube como <b>(MP3_130)</b>, <b>(VEVO)</b>, entre otras.</div></li>
