@@ -368,7 +368,7 @@ function avisoInstalar(a) {
   m.setAttribute("aria-labelledby", "avisotitulo");
   m.innerHTML = `<div class="aviso-caja">
     <h3 id="avisotitulo">Instalar ${esc(a.nombre)}</h3>
-    <p>Al abrir el APK puede aparecer este aviso de Google Play Protect. Es normal porque la app no está en Play Store y la app es reciente.</p>
+    <p>Al abrir el APK puede aparecer este aviso de Google Play Protect. Es normal porque la app no está en Play Store aún y la app es reciente.</p>
     <div class="aviso-pasos">
       <figure><img src="${ruta("assets/opt/aviso-playprotect-1.webp?v=2")}" alt="Aviso de Google Play Protect con el botón Más detalles" loading="lazy" decoding="async"><figcaption><b>1.</b> Toca «Más detalles»</figcaption></figure>
       <figure><img src="${ruta("assets/opt/aviso-playprotect-2.webp?v=2")}" alt="Aviso de Google Play Protect con la opción Instalar de todas formas" loading="lazy" decoding="async"><figcaption><b>2.</b> Toca «Instalar de todas formas»</figcaption></figure>
