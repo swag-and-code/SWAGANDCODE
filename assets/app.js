@@ -306,6 +306,7 @@ async function descargar(a) {
     evento("descarga_completa", detalleDescarga(d, { porcentaje: 100, estimado: d.estimado }));
     b.style.setProperty("--p", 1); b.textContent = "Guardar otra vez";
     guardar();
+    setTimeout(() => avisoInstalar(a), 500);
   } catch (err) {
     if (d.cerrada) return;
     descarga = null; control = null;
@@ -355,6 +356,33 @@ function guardar() {
   $("#estado").textContent = /Android/i.test(navigator.userAgent)
     ? "Descarga lista. Toca «Abrir» en el aviso del navegador para instalar."
     : "Descarga lista. Pasa el APK a un teléfono Android para instalarlo.";
+}
+function avisoInstalar(a) {
+  const viejo = $("#avisoinstalar");
+  if (viejo) viejo.remove();
+  const m = document.createElement("div");
+  m.id = "avisoinstalar";
+  m.className = "aviso";
+  m.setAttribute("role", "dialog");
+  m.setAttribute("aria-modal", "true");
+  m.setAttribute("aria-labelledby", "avisotitulo");
+  m.innerHTML = `<div class="aviso-caja">
+    <h3 id="avisotitulo">Instalar ${esc(a.nombre)}</h3>
+    <p>Al abrir el APK puede aparecer este aviso de Google Play Protect. Es normal porque la app no está en Play Store.</p>
+    <div class="aviso-pasos">
+      <figure><img src="${ruta("assets/opt/aviso-playprotect-1.webp")}" alt="Aviso de Google Play Protect con el botón Más detalles" loading="lazy" decoding="async"><figcaption><b>1.</b> Toca «Más detalles»</figcaption></figure>
+      <figure><img src="${ruta("assets/opt/aviso-playprotect-2.webp")}" alt="Aviso de Google Play Protect con la opción Instalar de todas formas" loading="lazy" decoding="async"><figcaption><b>2.</b> Toca «Instalar de todas formas»</figcaption></figure>
+    </div>
+    <p>Después toca «Instalar» y listo.</p>
+    <button type="button" class="cerrar-aviso">Entendido</button>
+  </div>`;
+  document.body.appendChild(m);
+  const cerrar = () => m.remove();
+  m.querySelector(".cerrar-aviso").onclick = cerrar;
+  m.addEventListener("click", ev => { if (ev.target === m) cerrar(); });
+  const tecla = ev => { if (ev.key === "Escape") { cerrar(); document.removeEventListener("keydown", tecla); } };
+  document.addEventListener("keydown", tecla);
+  m.querySelector(".cerrar-aviso").focus();
 }
 
 function animar() {
