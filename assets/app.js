@@ -144,6 +144,20 @@ function ficha(a) {
   };
   pintar();
 
+  const guardarCache = () => { try { localStorage.setItem("sc_resenas_" + id, JSON.stringify(todas)); } catch {} };
+  const leerCache = () => { try { const l = JSON.parse(localStorage.getItem("sc_resenas_" + id) || "[]"); return Array.isArray(l) ? l : []; } catch { return []; } };
+  const sumarResenas = lista => {
+    const claves = new Set(todas.map(claveResena));
+    let cambio = false;
+    for (const x of lista || []) {
+      if (!x || (x.app && x.app !== id)) continue;
+      const k = claveResena(x);
+      if (!claves.has(k)) { claves.add(k); todas.push(x); cambio = true; }
+    }
+    if (cambio) { todas = ordenar(todas); pintar(); }
+  };
+  sumarResenas(leerCache());
+
   const estrellasBtns = document.querySelectorAll(".estrella");
   estrellasBtns.forEach(b => b.onclick = () => {
     selEstrellas = +b.dataset.n;
@@ -171,6 +185,7 @@ function ficha(a) {
       selEstrellas = 0; f.reset();
       estrellasBtns.forEach(x => x.classList.remove("on"));
       pintar();
+      guardarCache();
       e.textContent = "Gracias, tu opinión se publicó.";
     } catch {
       e.textContent = "No se pudo enviar. Revisa tu conexión.";
@@ -180,18 +195,25 @@ function ficha(a) {
   };
 
   if (TIENDA.resenas && !local) (async () => {
+    const ctl = new AbortController();
+    const tiempo = setTimeout(() => ctl.abort(), 5000);
     try {
-      const r = await fetch(TIENDA.resenas + "/resenas?app=" + encodeURIComponent(id), { cache: "no-store" });
-      if (!r.ok) return;
+      const r = await fetch(TIENDA.resenas + "/resenas?app=" + encodeURIComponent(id), { cache: "no-store", signal: ctl.signal });
+      clearTimeout(tiempo);
+      if (!r.ok) throw new Error("http");
       const d = await r.json();
-      const claves = new Set(todas.map(claveResena));
-      let cambio = false;
-      for (const x of d.resenas || []) {
-        const k = claveResena(x);
-        if (!claves.has(k)) { claves.add(k); todas.push(x); cambio = true; }
-      }
-      if (cambio) { todas = ordenar(todas); pintar(); }
-    } catch {}
+      sumarResenas(d.resenas || []);
+      guardarCache();
+    } catch {
+      clearTimeout(tiempo);
+      try {
+        const r = await fetch(ruta("assets/resenas.json"), { cache: "no-store" });
+        if (!r.ok) return;
+        const d = await r.json();
+        sumarResenas((d.resenas || []).filter(x => x.app === id));
+        guardarCache();
+      } catch {}
+    }
   })();
 
   $("#boton").onclick = () => descargar(a);
