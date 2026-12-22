@@ -223,6 +223,7 @@ function ficha(a) {
       else { await navigator.clipboard.writeText(location.href); $("#estado").textContent = "Enlace copiado"; }
     } catch {}
   };
+  if (id === "onespot") setTimeout(() => avisoNuevaVersion(a), 450);
 }
 
 let control = null, listo = null, descarga = null;
@@ -383,6 +384,62 @@ function avisoInstalar(a) {
   const tecla = ev => { if (ev.key === "Escape") { cerrar(); document.removeEventListener("keydown", tecla); } };
   document.addEventListener("keydown", tecla);
   m.querySelector(".cerrar-aviso").focus();
+}
+
+function avisoNuevaVersion(a) {
+  const viejo = $("#avisonueva");
+  if (viejo) viejo.remove();
+  const m = document.createElement("div");
+  m.id = "avisonueva";
+  m.className = "novedad-fondo";
+  m.setAttribute("role", "dialog");
+  m.setAttribute("aria-modal", "true");
+  m.setAttribute("aria-labelledby", "novedadtitulo");
+  m.innerHTML = `<div class="novedad-caja" tabindex="-1">
+    <div class="novedad-hero">
+      <button type="button" class="novedad-x" aria-label="Cerrar aviso">×</button>
+      <div class="novedad-icono"><img src="${ruta(a.icono || "assets/opt/onespot.webp")}" alt=""></div>
+      <span class="novedad-etiqueta">${esc(a.nombre)} ${esc(a.version)}</span>
+      <h2 id="novedadtitulo">Nueva Versión!!</h2>
+      <p>Parche con múltiples correcciones a la biblioteca, entre ellas:</p>
+    </div>
+    <div class="novedad-cuerpo">
+      <ul class="novedad-lista">
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Ahora el reproductor lee incluso nombres con caracteres raros que otros reproductores muestran con <b>"???"</b> u otros símbolos.</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se limpian los emojis en títulos de canciones.</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se limpian las etiquetas de descargas de YouTube como <b>(MP3_130)</b>, <b>(VEVO)</b>, entre otras.</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Ahora también puedes poner la foto que quieras a una canción o álbum, con opción para deshacer cambios.</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>También se manejan mejor álbumes con nombres desconocidos como <b>"Álbum desconocido"</b>, <b>"Unknown album"</b>, <b>"Music"</b>, <b>"Desconocido"</b>, etc.</div></li>
+      </ul>
+      <p class="novedad-cierre">Todo para brindarte una biblioteca musical <b>limpia y estética visualmente</b>.</p>
+    </div>
+    <div class="novedad-pie">
+      <button type="button" class="novedad-cerrar">Entendido</button>
+    </div>
+  </div>`;
+  const anterior = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+  document.body.appendChild(m);
+  const cerrar = () => {
+    m.remove();
+    document.body.style.overflow = anterior;
+    document.removeEventListener("keydown", tecla);
+  };
+  const tecla = ev => {
+    if (ev.key === "Escape") { cerrar(); return; }
+    if (ev.key !== "Tab") return;
+    const focos = [...m.querySelectorAll("button")].filter(x => !x.disabled);
+    if (!focos.length) return;
+    const primero = focos[0], ultimo = focos[focos.length - 1];
+    if (ev.shiftKey && (document.activeElement === primero || document.activeElement === caja)) { ev.preventDefault(); ultimo.focus(); }
+    else if (!ev.shiftKey && document.activeElement === ultimo) { ev.preventDefault(); primero.focus(); }
+  };
+  const caja = m.querySelector(".novedad-caja");
+  m.querySelector(".novedad-x").onclick = cerrar;
+  m.querySelector(".novedad-cerrar").onclick = cerrar;
+  m.addEventListener("click", ev => { if (ev.target === m) cerrar(); });
+  document.addEventListener("keydown", tecla);
+  caja.focus({ preventScroll: true });
 }
 
 function animar() {
