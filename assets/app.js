@@ -401,6 +401,7 @@ function avisoNuevaVersion(a) {
       <div class="novedad-icono"><img src="${ruta(a.icono || "assets/opt/onespot.webp")}" alt=""></div>
       <span class="novedad-etiqueta">${esc(a.nombre)} ${esc(a.version)}</span>
       <h2 id="novedadtitulo">Nueva Versión!!</h2>
+      <div class="novedad-modos"><b>2 Nuevos modos añadidos:</b><span>Modo Sueño y Twin Musical</span></div>
       <p>Parche con múltiples correcciones a la biblioteca, entre ellas:</p>
     </div>
     <div class="novedad-cuerpo">
