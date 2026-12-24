@@ -144,7 +144,8 @@ function ficha(a) {
     <textarea name="texto" maxlength="600" rows="3" placeholder="Comenta algo (opcional)" aria-label="Tu opinión"></textarea>
     <button type="submit" class="enviar">Publicar opinión</button>
   </form>
-  <p id="estresena" role="status"></p>`;
+  <p id="estresena" role="status"></p>
+  ${id === "onespot" ? `<div class="uptodown"><a href="https://onespot.uptodown.com/android" title="Descargar OneSpot" target="_blank" rel="noopener noreferrer"><img src="https://stc.utdstc.com/img/mediakit/download-aao-big-w.png" alt="Descargar OneSpot" width="172" height="61" decoding="async"></a></div>` : ""}`;
 
   const pintar = () => {
     const vis = verTodas ? todas : todas.slice(0, 2);
