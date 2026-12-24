@@ -412,6 +412,7 @@ function avisoNuevaVersion(a) {
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se limpian las etiquetas de descargas de YouTube como <b>(MP3_130)</b>, <b>(VEVO)</b>, entre otras.</div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>Ahora también puedes poner la foto que quieras a una canción o álbum, con opción para deshacer cambios.</div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>También se manejan mejor álbumes con nombres desconocidos como <b>"Álbum desconocido"</b>, <b>"Unknown album"</b>, <b>"Music"</b>, <b>"Desconocido"</b>, etc.</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Animaciones nuevas agregadas y nuevos gestos <b>(Deslizar para cambiar de canción, minimizar reproductor)</b>.</div></li>
       </ul>
       <p class="novedad-cierre">Todo para brindarte una biblioteca musical <b>limpia y estética visualmente</b>.</p>
     </div>
