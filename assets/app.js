@@ -18,6 +18,24 @@ const tsResena = r => {
 const ordenar = l => l.slice().sort((a, b) => b.estrellas - a.estrellas || tsResena(b) - tsResena(a));
 const fechaTexto = r => r.fecha || (r.creado ? new Date(r.creado).toLocaleDateString("es-ES") : "");
 const claveResena = x => x.nombre + "|" + x.estrellas + "|" + (x.texto || "");
+const RESPUESTAS = {
+  onespot: [{
+    id: 12,
+    nombre: "Robert",
+    creado: "2026-12-23T19:11:43.880-04:00",
+    autor: "jgto",
+    rol: "Desarrollador",
+    html: `En los <b>últimos parches</b> se corrige grandemente esto; se intenta limpiar las etiquetas de las canciones para que queden lo más limpias posibles y el motor las detecte bien (por ejemplo, ahora limpia algo así como <b>Bad_BunnyVEVO - 120 (Video Oficial) (MP3_160K)</b> y lo deja más limpio como <b>Bad Bunny - 120</b>), lo que permite que se detecte la canción original. Y <b>(IMPORTANTE)</b>: si tienes los <b>3 interruptores en Ajustes activados</b> de corrección de canciones y estás conectado a internet (mientras más estable la conexión, más rápido), la canción <b>automáticamente corregirá tanto portada como título y todos sus datos</b>. También tienes la opción de <b>revertirlo en "Detalles"</b> si lo deseas. Cualquier cosa <b>escríbemelo por IG</b>. <b>También revisa que tengas la app actualizada</b>.`,
+    enlace: { texto: "Escríbeme por Instagram", url: "https://www.instagram.com/_.jgto" }
+  }]
+};
+const coincideRespuesta = (x, r) => (x.id && Number(x.id) === r.id) || (x.nombre === r.nombre && x.creado === r.creado);
+const respuestaDe = x => (RESPUESTAS[id] || []).find(r => coincideRespuesta(x, r));
+const htmlRespuesta = x => {
+  const r = respuestaDe(x);
+  if (!r) return "";
+  return `<div class="respuesta"><div class="respuesta-cabeza"><b>${esc(r.autor)}</b><small>${esc(r.rol)}</small></div><p>${r.html}</p>${r.enlace ? `<a class="respuesta-enlace" href="${esc(r.enlace.url)}" target="_blank" rel="noopener noreferrer">${esc(r.enlace.texto)}</a>` : ""}</div>`;
+};
 const datosDispositivo = () => ({
   ua: navigator.userAgent,
   idioma: navigator.language,
@@ -136,7 +154,7 @@ function ficha(a) {
   <div class="resumen"><strong>${media(todas)}</strong><div>${[5,4,3,2,1].map(n => `
     <div class="fila">${n}<i><s style="--w:${todas.length ? todas.filter(x => x.estrellas === n).length / todas.length : 0}"></s></i></div>`).join("")}</div></div>
   ${vis.map(x => `<article><b>${esc(x.nombre)}</b><div class="stars">${estrellas(x.estrellas)} <small>${esc(fechaTexto(x))}</small></div>
-    ${x.texto ? `<p class="texto">${esc(x.texto)}</p>` : ""}</article>`).join("") || "<p>Todavía no hay opiniones.</p>"}
+    ${x.texto ? `<p class="texto">${esc(x.texto)}</p>` : ""}${htmlRespuesta(x)}</article>`).join("") || "<p>Todavía no hay opiniones.</p>"}
   ${todas.length > 2 ? `<button type="button" id="vertodas" class="vertodas">${verTodas ? "Mostrar solo las destacadas" : `Mostrar todas (${todas.length})`}</button>` : ""}`;
     requestAnimationFrame(() => { const r = $("#opiniones .resumen"); if (r) r.classList.add("visto"); });
     const b = $("#vertodas");

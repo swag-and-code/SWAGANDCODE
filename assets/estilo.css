@@ -32,6 +32,13 @@ button{font:600 1rem Figtree,sans-serif;cursor:pointer;border:0;background:none;
 .fila s{display:block;height:100%;background:var(--c);width:0;transition:width 1s}
 .visto .fila s{width:calc(var(--w)*100%)}
 article{margin-bottom:16px}.stars{color:var(--c)}.stars small{display:inline}
+.respuesta{margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--sup);border-left:3px solid var(--azul)}
+.respuesta-cabeza{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px}
+.respuesta-cabeza b{color:var(--azul);font-size:.92rem}
+.respuesta-cabeza small{font-size:.75rem}
+.respuesta p{font-size:.9rem;color:var(--tx);line-height:1.45;white-space:pre-line}
+.respuesta-enlace{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;padding:10px 16px;border-radius:99px;background:var(--azul);color:var(--sobre);font-size:.9rem;font-weight:700;min-height:44px;text-decoration:none}
+.respuesta-enlace:active{transform:scale(.98)}
 :focus-visible{outline:3px solid #2a7de1;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}@view-transition{navigation:none}}
 
