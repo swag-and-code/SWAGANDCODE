@@ -420,18 +420,20 @@ function avisoNuevaVersion(a) {
       <div class="novedad-icono"><img src="${ruta(a.icono || "assets/opt/onespot.webp")}" alt=""></div>
       <span class="novedad-etiqueta">${esc(a.nombre)} ${esc(a.version)}</span>
       <h2 id="novedadtitulo">Nueva Versión!!</h2>
-      <div class="novedad-modos"><b>2 Nuevos modos añadidos:</b><span>Modo Sueño y Twin Musical</span></div>
-      <p>Parche con múltiples correcciones a la biblioteca, entre ellas:</p>
+      <div class="novedad-modos"><b>2 nuevas funciones añadidas:</b><span>Letras sobre fotos y Visualizador de ritmo</span></div>
+      <p>Parche con múltiples correcciones y mejoras, entre ellas:</p>
     </div>
     <div class="novedad-cuerpo">
       <ul class="novedad-lista">
-        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Corregidos bugs que mostraban la portada incorrecta de algunas canciones en algunos dispositivos.</div></li>
-        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Ahora el reproductor lee incluso nombres con caracteres raros que otros reproductores muestran con <b>"???"</b> u otros símbolos.</div></li>
-        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se limpian los emojis en títulos de canciones.</div></li>
-        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se limpian las etiquetas de descargas de YouTube como <b>(MP3_130)</b>, <b>(VEVO)</b>, entre otras.</div></li>
-        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Ahora también puedes poner la foto que quieras a una canción o álbum, con opción para deshacer cambios.</div></li>
-        <li><span class="novedad-check" aria-hidden="true">✓</span><div>También se manejan mejor álbumes con nombres desconocidos como <b>"Álbum desconocido"</b>, <b>"Unknown album"</b>, <b>"Music"</b>, <b>"Desconocido"</b>, etc.</div></li>
-        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Animaciones nuevas agregadas y nuevos gestos <b>(Deslizar para cambiar de canción, minimizar reproductor)</b>.</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>¿Cansado de ir a Instagram para ponerle a tu foto la letra de una canción por encima? Con esta nueva actualización, ahora en canciones con <b>letras sincronizadas</b> tienes la opción de hacerlo <b>tú mismo</b> desde el icono en la pestaña <b>"Letra"</b>, y además con muchos <b>estilos distintos y populares</b>. <b>¡Pruébalo tú mismo ya!</b></div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Ahora puedes activar <b>3 tipos de visualizaciones</b> que modifican la barra de progreso de la canción para que vaya al ritmo de la música. Actívalo en los <b>3 puntos del reproductor</b>, en <b>"Visualizador"</b>.</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se amplió aún más la <b>limpieza de nombres</b> en canciones, la cual ahora limpia bien los <b>títulos de VidMate</b>, quedando limpios y estéticos.</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se mejoró la <b>optimización</b> de la aplicación.</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se mejoró la <b>descarga de letras</b> de la aplicación (ahora usa <b>3 servicios más como respaldo</b> por si fallan).</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se mejoraron los <b>arneses de seguridad</b> para evitar <b>falsos positivos de títulos</b>.</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se mejoraron los <b>detalles visuales</b> de la aplicación.</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se optimizaron las <b>animaciones a 60 fps</b>.</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Y <b>varias mejoras más</b>.</div></li>
       </ul>
       <p class="novedad-cierre">Todo para brindarte una biblioteca musical <b>limpia y estética visualmente</b>.</p>
     </div>
