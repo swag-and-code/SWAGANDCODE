@@ -420,7 +420,7 @@ function avisoNuevaVersion(a) {
       <div class="novedad-icono"><img src="${ruta(a.icono || "assets/opt/onespot.webp")}" alt=""></div>
       <span class="novedad-etiqueta">${esc(a.nombre)} ${esc(a.version)}</span>
       <h2 id="novedadtitulo">Nueva Versión!!</h2>
-      <div class="novedad-modos"><b>2 nuevas funciones añadidas:</b><span>Letras sobre fotos y Visualizador de ritmo</span></div>
+      <div class="novedad-modos"><b>2 nuevas funciones añadidas:</b><span>Letras sobre fotos - (OneSpot Stories) y Visualizador al ritmo de la música</span></div>
       <p>Parche con múltiples correcciones y mejoras, entre ellas:</p>
     </div>
     <div class="novedad-cuerpo">
