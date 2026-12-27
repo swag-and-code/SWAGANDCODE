@@ -425,6 +425,8 @@ function avisoNuevaVersion(a) {
     </div>
     <div class="novedad-cuerpo">
       <ul class="novedad-lista">
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Ahora las letras intentaran sincronizarse automaticamente una vez (si tienes conexion) lo que te permitira usar mas facil la opcion de OneSpot Stories</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Multiples arreglos esteticos y mejoras visualmente superiores</div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>¿Cansado de ir a Instagram para ponerle a tu foto la letra de una canción por encima? Con esta nueva actualización, ahora en canciones con <b>letras sincronizadas</b> tienes la opción de hacerlo <b>tú mismo</b> desde el icono en la pestaña <b>"Letra"</b>, y además con muchos <b>estilos distintos y populares</b>. <b>¡Pruébalo tú mismo ya!</b></div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>Ahora puedes activar <b>3 tipos de visualizaciones</b> que modifican la barra de progreso de la canción para que vaya al ritmo de la música. Actívalo en los <b>3 puntos del reproductor</b>, en <b>"Visualizador"</b>.</div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se amplió aún más la <b>limpieza de nombres</b> en canciones, la cual ahora limpia bien los <b>títulos de VidMate</b>, quedando limpios y estéticos.</div></li>
