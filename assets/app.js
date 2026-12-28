@@ -125,7 +125,7 @@ function ficha(a) {
   <nav><a href="${pagina("") || "./"}" aria-label="Volver">←</a><button id="compartir">Compartir</button></nav>
   <header class="cabeza">${icono(a, id)}<div><h1>${esc(a.nombre)}</h1>
     <b>${esc(TIENDA.dev)}</b><small>${esc(a.categoria)}</small></div></header>
-  <div class="datos"><div><b id="nota">${media(todas)} ★</b><small id="nopiniones">${todas.length} ${todas.length === 1 ? "opinión" : "opiniones"}</small></div>
+  <div class="datos"><div><b id="nota">${media(todas)} ★</b></div>
     <div><b>${a.mb} MB</b><small>Tamaño</small></div><div><b>${esc(a.version)}</b><small>Versión</small></div></div>
   <button id="boton" class="instalar">Instalar</button>
   <p id="estado" role="status"></p>
@@ -150,7 +150,6 @@ function ficha(a) {
   const pintar = () => {
     const vis = verTodas ? todas : todas.slice(0, 2);
     $("#nota").textContent = media(todas) + " ★";
-    $("#nopiniones").textContent = todas.length + (todas.length === 1 ? " opinión" : " opiniones");
     $("#opiniones").innerHTML = `
   <div class="resumen"><strong>${media(todas)}</strong><div>${[5,4,3,2,1].map(n => `
     <div class="fila">${n}<i><s style="--w:${todas.length ? todas.filter(x => x.estrellas === n).length / todas.length : 0}"></s></i></div>`).join("")}</div></div>
@@ -425,7 +424,7 @@ function avisoNuevaVersion(a) {
     </div>
     <div class="novedad-cuerpo">
       <ul class="novedad-lista">
-        <li><span class="novedad-check" aria-hidden="true">✓</span><div><b>Mejoras en:</b><br>Recap Semanal.<br>OneSpot Stories (fuentes BRAT incluidas).<br>Modo Sueño.<br>Lyrics Cards.<br>Corrección de canciones automática (carátulas, títulos, artistas).<br>DJ Automático.<br>y muchas cosas más que <b>NINGÚN</b> otro reproductor existente brinda gratis y sin internet.</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div><b>Mejoras en:</b><br>Recap Semanal.<br>OneSpot Stories (fuentes BRAT incluidas).<br>Modo Sueño.<br>Lyrics Cards.<br>Corrección de canciones automática (carátulas, títulos, artistas).<br>DJ Automático.</div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>Multiples arreglos esteticos y mejoras visualmente superiores</div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>¿Cansado de ir a Instagram para ponerle a tu foto la letra de una canción por encima? Con esta nueva actualización, ahora en canciones con <b>letras sincronizadas</b> tienes la opción de hacerlo <b>tú mismo</b> <b>desde el icono en el reproductor (a la izquierda de los 3 puntos)</b>, y además con muchos <b>estilos distintos y populares</b>. <b>¡Pruébalo tú mismo ya!</b></div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>Ahora puedes activar <b>3 tipos de visualizaciones</b> que modifican la barra de progreso de la canción para que vaya al ritmo de la música. Actívalo en los <b>3 puntos del reproductor</b>, en <b>"Visualizador"</b>.</div></li>
