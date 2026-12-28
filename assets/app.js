@@ -418,18 +418,18 @@ function avisoNuevaVersion(a) {
     <div class="novedad-hero">
       <button type="button" class="novedad-x" aria-label="Cerrar aviso">×</button>
       <div class="novedad-icono"><img src="${ruta(a.icono || "assets/opt/onespot.webp")}" alt=""></div>
-      <span class="novedad-etiqueta">${esc(a.nombre)} ${esc(a.version)}</span>
+      <span class="novedad-etiqueta">${esc(a.nombre)} ${esc(a.version)}</span>${a.version === "2.0" ? '<span class="novedad-final">Versión Final</span>' : ""}
       <h2 id="novedadtitulo">Nueva Versión!!</h2>
-      <div class="novedad-modos"><b>2 nuevas funciones añadidas:</b><span>Letras sobre fotos - (OneSpot Stories) y Visualizador al ritmo de la música</span></div>
+      <div class="novedad-modos"><b>Presentando...</b><span>"OneSpot Stories"</span></div>
       <p>Parche con múltiples correcciones y mejoras, entre ellas:</p>
     </div>
     <div class="novedad-cuerpo">
       <ul class="novedad-lista">
-        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Ahora las letras intentaran sincronizarse automaticamente una vez (si tienes conexion) lo que te permitira usar mas facil la opcion de OneSpot Stories</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div><b>Mejoras en:</b><br>Recap Semanal.<br>OneSpot Stories (fuentes BRAT incluidas).<br>Modo Sueño.<br>Lyrics Cards.<br>Corrección de canciones automática (carátulas, títulos, artistas).<br>DJ Automático.<br>y muchas cosas más que <b>NINGÚN</b> otro reproductor existente brinda gratis y sin internet.</div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>Multiples arreglos esteticos y mejoras visualmente superiores</div></li>
-        <li><span class="novedad-check" aria-hidden="true">✓</span><div>¿Cansado de ir a Instagram para ponerle a tu foto la letra de una canción por encima? Con esta nueva actualización, ahora en canciones con <b>letras sincronizadas</b> tienes la opción de hacerlo <b>tú mismo</b> desde el icono en la pestaña <b>"Letra"</b>, y además con muchos <b>estilos distintos y populares</b>. <b>¡Pruébalo tú mismo ya!</b></div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>¿Cansado de ir a Instagram para ponerle a tu foto la letra de una canción por encima? Con esta nueva actualización, ahora en canciones con <b>letras sincronizadas</b> tienes la opción de hacerlo <b>tú mismo</b> <b>desde el icono en el reproductor (a la izquierda de los 3 puntos)</b>, y además con muchos <b>estilos distintos y populares</b>. <b>¡Pruébalo tú mismo ya!</b></div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>Ahora puedes activar <b>3 tipos de visualizaciones</b> que modifican la barra de progreso de la canción para que vaya al ritmo de la música. Actívalo en los <b>3 puntos del reproductor</b>, en <b>"Visualizador"</b>.</div></li>
-        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se amplió aún más la <b>limpieza de nombres</b> en canciones, la cual ahora limpia bien los <b>títulos de VidMate</b>, quedando limpios y estéticos.</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se amplió aún más la <b>limpieza de nombres</b> en canciones, la cual ahora limpia bien los <b>títulos de VidMate, Snaptube y otras apps</b>, quedando limpios y estéticos.</div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se mejoró la <b>optimización</b> de la aplicación.</div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se mejoró la <b>descarga de letras</b> de la aplicación (ahora usa <b>3 servicios más como respaldo</b> por si fallan).</div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se mejoraron los <b>arneses de seguridad</b> para evitar <b>falsos positivos de títulos</b>.</div></li>
