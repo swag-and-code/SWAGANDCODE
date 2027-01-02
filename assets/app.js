@@ -413,7 +413,11 @@ function avisoNuevaVersion(a) {
   m.setAttribute("role", "dialog");
   m.setAttribute("aria-modal", "true");
   m.setAttribute("aria-labelledby", "novedadtitulo");
-  m.innerHTML = `<div class="novedad-caja" tabindex="-1">
+  m.innerHTML = `
+    <img class="novedad-flotante novedad-flotante-1" src="${ruta("assets/opt/onespot_popup_1.webp")}" alt="" aria-hidden="true" width="360" height="713" decoding="async">
+    <img class="novedad-flotante novedad-flotante-2" src="${ruta("assets/opt/onespot_popup_2.webp")}" alt="" aria-hidden="true" width="360" height="308" decoding="async">
+    <img class="novedad-flotante novedad-flotante-3" src="${ruta("assets/opt/onespot_popup_3.webp")}" alt="" aria-hidden="true" width="360" height="738" decoding="async">
+    <div class="novedad-caja" tabindex="-1">
     <div class="novedad-hero">
       <button type="button" class="novedad-x" aria-label="Cerrar aviso">×</button>
       <div class="novedad-icono"><img src="${ruta(a.icono || "assets/opt/onespot.webp")}" alt=""></div>
@@ -425,7 +429,7 @@ function avisoNuevaVersion(a) {
     <div class="novedad-cuerpo">
       <ul class="novedad-lista">
         <li><span class="novedad-check" aria-hidden="true">✓</span><div><b>Mejoras en:</b><br>Recap Semanal.<br>OneSpot Stories (fuentes BRAT incluidas).<br>Modo Sueño.<br>Lyrics Cards.<br>Corrección de canciones automática (carátulas, títulos, artistas).<br>DJ Automático.</div></li>
-        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Multiples arreglos esteticos y mejoras visualmente superiores</div></li>
+        <li><span class="novedad-check" aria-hidden="true">✓</span><div>Ahora <b>OneSpot Stories</b> permite cargar <b>videos</b> también.</div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>¿Cansado de ir a Instagram para ponerle a tu foto la letra de una canción por encima? Con esta nueva actualización, ahora en canciones con <b>letras sincronizadas</b> tienes la opción de hacerlo <b>tú mismo</b> <b>desde el icono en el reproductor (a la izquierda de los 3 puntos)</b>, y además con muchos <b>estilos distintos y populares</b>. <b>¡Pruébalo tú mismo ya!</b></div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>Ahora puedes activar <b>3 tipos de visualizaciones</b> que modifican la barra de progreso de la canción para que vaya al ritmo de la música. Actívalo en los <b>3 puntos del reproductor</b>, en <b>"Visualizador"</b>.</div></li>
         <li><span class="novedad-check" aria-hidden="true">✓</span><div>Se amplió aún más la <b>limpieza de nombres</b> en canciones, la cual ahora limpia bien los <b>títulos de VidMate, Snaptube y otras apps</b>, quedando limpios y estéticos.</div></li>
