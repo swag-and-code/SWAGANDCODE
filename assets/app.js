@@ -225,7 +225,7 @@ function ficha(a) {
     } catch {
       clearTimeout(tiempo);
       try {
-        const r = await fetch(ruta("assets/resenas.json?v=38"), { cache: "no-store" });
+        const r = await fetch(ruta("assets/resenas.json?v=46"), { cache: "no-store" });
         if (!r.ok) return;
         const d = await r.json();
         sumarResenas((d.resenas || []).filter(x => x.app === id));

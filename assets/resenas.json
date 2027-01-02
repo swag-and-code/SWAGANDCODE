@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-27T17:42:09Z",
+  "actualizado": "2027-01-02T04:33:59Z",
   "resenas": [
     {
       "id": 1,
@@ -104,6 +104,30 @@
       "estrellas": 5,
       "texto": "",
       "creado": "2026-12-24T11:11:27.475-04:00"
+    },
+    {
+      "id": 14,
+      "app": "onespot",
+      "nombre": "Metal King",
+      "estrellas": 5,
+      "texto": "Que duro ta esooo",
+      "creado": "2026-12-30T12:32:11.903-04:00"
+    },
+    {
+      "id": 15,
+      "app": "onespot",
+      "nombre": "camila",
+      "estrellas": 5,
+      "texto": "mui buena, me ercato 👍👍",
+      "creado": "2026-12-31T19:04:39.650-04:00"
+    },
+    {
+      "id": 16,
+      "app": "onespot",
+      "nombre": "El Chin0",
+      "estrellas": 5,
+      "texto": "Oye el Goat de los reproductores 🐐",
+      "creado": "2027-01-02T00:11:59.318-04:00"
     }
   ]
 }
