@@ -417,7 +417,7 @@ function avisoNuevaVersion(a) {
     <div class="novedad-hero">
       <button type="button" class="novedad-x" aria-label="Cerrar aviso">×</button>
       <div class="novedad-icono"><img src="${ruta(a.icono || "assets/opt/onespot.webp")}" alt=""></div>
-      <span class="novedad-etiqueta">${esc(a.nombre)} ${esc(a.version)}</span>${a.version === "2.0" ? '<span class="novedad-final">Versión Final</span>' : ""}
+      <span class="novedad-etiqueta">${esc(a.nombre)} ${esc(a.version)}</span>${a.version === "2.0" || a.version === "2.1" ? '<span class="novedad-final">Versión Final</span>' : ""}
       <h2 id="novedadtitulo">Nueva Versión!!</h2>
       <div class="novedad-modos"><b>Presentando...</b><span>"OneSpot Stories"</span></div>
       <p>Parche con múltiples correcciones y mejoras, entre ellas:</p>
