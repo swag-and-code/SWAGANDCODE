@@ -159,7 +159,7 @@ html:has(body[data-app=""])::view-transition-new(root){animation-name:izq}
 @media(max-width:760px){
  .novedad-caja{max-height:calc(100dvh - 150px)}
  .novedad-flotante{border-radius:13px;box-shadow:0 12px 28px rgba(0,0,0,.55),0 0 22px rgba(124,108,246,.25)}
- .novedad-flotante-1{right:auto;left:-14px;top:16px;width:112px;rotate:-9deg}
- .novedad-flotante-2{left:auto;right:-12px;top:20px;width:128px;rotate:8deg}
- .novedad-flotante-3{left:auto;right:14px;bottom:16px;width:102px;rotate:-6deg}
+ .novedad-flotante-1{right:auto;left:6px;top:4px;width:82px;rotate:-8deg}
+ .novedad-flotante-2{left:auto;right:6px;top:8px;width:98px;rotate:7deg}
+ .novedad-flotante-3{left:auto;right:10px;bottom:4px;width:76px;rotate:-6deg}
 }
